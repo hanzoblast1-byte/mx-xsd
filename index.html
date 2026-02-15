@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dynamic XSD Schema Viewer - Browse and explore XML Schema Definition files interactively">
+    <title>XSD Schema Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-logo">
+            <svg viewBox="0 0 28 28" fill="none">
+                <rect x="2" y="2" width="24" height="24" rx="6" stroke="url(#hg)" stroke-width="2" />
+                <path d="M8 14l4 4 8-8" stroke="url(#hg)" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <defs>
+                    <linearGradient id="hg" x1="0" y1="0" x2="28" y2="28">
+                        <stop stop-color="#6366f1" />
+                        <stop offset="1" stop-color="#06b6d4" />
+                    </linearGradient>
+                </defs>
+            </svg>
+            <h1>XSD Schema Viewer</h1>
+        </div>
+
+        <div class="file-info" id="fileInfo">
+            <span>No file loaded</span>
+        </div>
+
+        <div class="header-controls">
+            <select class="file-select" id="fileSelect">
+                <option value="">— Select XSD file —</option>
+                <optgroup label="camt — Cash Management">
+                    <option value="xsd/camt.035.001.06.xsd" selected>camt.035.001.06.xsd</option>
+                    <option value="xsd/camt.036.001.06.xsd">camt.036.001.06.xsd</option>
+                </optgroup>
+                <optgroup label="pacs — Payments Clearing & Settlement">
+                    <option value="xsd/pacs.002.001.12.xsd">pacs.002.001.12.xsd</option>
+                    <option value="xsd/pacs.002.001.15.xsd">pacs.002.001.15.xsd</option>
+                    <option value="xsd/pacs.003.001.11.xsd">pacs.003.001.11.xsd</option>
+                    <option value="xsd/pacs.004.001.14.xsd">pacs.004.001.14.xsd</option>
+                    <option value="xsd/pacs.007.001.13.xsd">pacs.007.001.13.xsd</option>
+                    <option value="xsd/pacs.008.001.13.xsd">pacs.008.001.13.xsd</option>
+                    <option value="xsd/pacs.009.001.12.xsd">pacs.009.001.12.xsd</option>
+                    <option value="xsd/pacs.010.001.06.xsd">pacs.010.001.06.xsd</option>
+                    <option value="xsd/pacs.028.001.06.xsd">pacs.028.001.06.xsd</option>
+                    <option value="xsd/pacs.029.001.02.xsd">pacs.029.001.02.xsd</option>
+                </optgroup>
+                <optgroup label="pain — Payments Initiation">
+                    <option value="xsd/pain.001.001.12.xsd">pain.001.001.12.xsd</option>
+                    <option value="xsd/pain.002.001.14.xsd">pain.002.001.14.xsd</option>
+                    <option value="xsd/pain.007.001.12.xsd">pain.007.001.12.xsd</option>
+                    <option value="xsd/pain.008.001.11.xsd">pain.008.001.11.xsd</option>
+                    <option value="xsd/pain.009.001.08.xsd">pain.009.001.08.xsd</option>
+                    <option value="xsd/pain.010.001.08.xsd">pain.010.001.08.xsd</option>
+                    <option value="xsd/pain.011.001.08.xsd">pain.011.001.08.xsd</option>
+                    <option value="xsd/pain.012.001.08.xsd">pain.012.001.08.xsd</option>
+                    <option value="xsd/pain.013.001.11.xsd">pain.013.001.11.xsd</option>
+                    <option value="xsd/pain.014.001.11.xsd">pain.014.001.11.xsd</option>
+                    <option value="xsd/pain.017.001.04.xsd">pain.017.001.04.xsd</option>
+                    <option value="xsd/pain.018.001.04.xsd">pain.018.001.04.xsd</option>
+                </optgroup>
+            </select>
+
+            <button class="btn btn-primary" id="btnUpload">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 16V4m0 0L8 8m4-4l4 4M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4" />
+                </svg>
+                Upload XSD
+            </button>
+            <input type="file" id="fileInput" accept=".xsd,.xml">
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+        <!-- LEFT: TREE PANEL -->
+        <div class="tree-panel">
+            <div class="panel-toolbar">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search types and elements...">
+                </div>
+                <button class="btn-icon" id="btnExpandAll" title="Expand All">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 8l4-4 4 4M4 16l4 4 4-4M16 8l-4-4M16 16l-4 4" />
+                    </svg>
+                </button>
+                <button class="btn-icon" id="btnCollapseAll" title="Collapse All">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 12h16" />
+                    </svg>
+                </button>
+            </div>
+            <div class="tree-container" id="treeContainer" tabindex="0">
+                <div class="drop-zone" id="dropZone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 16V4m0 0L8 8m4-4l4 4M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4" />
+                    </svg>
+                    <p>Loading schema...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: DETAIL PANEL -->
+        <div class="detail-panel" id="detailPanel">
+            <div class="detail-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M9 12h6m-3-3v6m-7 4h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <p>Select an element from the tree to view details</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="xsd-parser.js"></script>
+    <script src="xsd-viewer.js"></script>
+</body>
+
+</html>

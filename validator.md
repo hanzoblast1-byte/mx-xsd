@@ -257,8 +257,9 @@ The validation engine (`/api/validate/route.ts`) performs the following checks:
   - **⚡ Validator** → `/` (XML validation page)
   - **🔍 XSD Viewer** → `/viewer` (schema explorer page)
   - **📝 Editor** → `/editor` (side-by-side editor page)
+- **Theme toggle** — pill-shaped button with 🌙/☀️ icons and animated sliding thumb to switch between dark and light modes.
 - Active page is highlighted with indigo accent.
-- Consistent header with logo, nav, and schema count badge across both pages.
+- Consistent header with logo, nav, theme toggle, and schema count badge across all pages.
 
 ### Schema Selector Panel (Left Sidebar — Both Pages)
 - Lists all 39 schemas grouped by category (camt, pacs, pain).
@@ -357,10 +358,14 @@ The validation engine (`/api/validate/route.ts`) performs the following checks:
 
 ## Design System
 
-- **Theme**: Dark mode with glassmorphism effects.
+- **Themes**: Dark mode (default) and light mode, switchable via toggle in the nav header.
+  - **Dark**: Deep slate backgrounds (`#0a0e1a`, `#111827`), light text (`#e2e8f0`), glassmorphism effects.
+  - **Light**: Clean white/gray backgrounds (`#f8fafc`, `#f1f5f9`), dark text (`#1e293b`), subtle glassmorphism.
+- **Theme persistence**: Stored in `localStorage('theme')`. An inline script in `layout.tsx` reads it before React hydrates to prevent flash of wrong theme.
+- **CSS architecture**: 80+ color tokens defined as CSS custom properties in `:root` (dark) and `[data-theme="light"]` (light). All UI elements reference variables — no hardcoded colors.
 - **Fonts**: Inter (UI), JetBrains Mono (code/schema names).
-- **Colors**: Indigo primary, cyan/emerald/rose accents.
-- **Animations**: Fade-in, slide-up, pulse dot, spin loader.
+- **Colors**: Indigo primary, cyan/emerald/rose accents (adjusted for contrast in each theme).
+- **Animations**: Fade-in, slide-up, pulse dot, spin loader, theme toggle slide.
 - **Responsive**: Adapts to tablet and mobile viewports.
 
 ---

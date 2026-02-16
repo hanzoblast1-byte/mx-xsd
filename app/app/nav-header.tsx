@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 const navItems = [
   { href: '/', label: 'Validator', icon: '\u26A1' },
@@ -9,8 +10,29 @@ const navItems = [
   { href: '/editor', label: 'Editor', icon: '\uD83D\uDCDD' },
 ];
 
+function useTheme() {
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+
+  useEffect(() => {
+    const stored = localStorage.getItem('theme') as 'dark' | 'light' | null;
+    const initial = stored || 'dark';
+    setTheme(initial);
+    document.documentElement.setAttribute('data-theme', initial);
+  }, []);
+
+  const toggle = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  };
+
+  return { theme, toggle };
+}
+
 export function NavHeader() {
   const pathname = usePathname();
+  const { theme, toggle } = useTheme();
 
   return (
     <nav className="nav-header">
@@ -38,6 +60,20 @@ export function NavHeader() {
             {item.label}
           </Link>
         ))}
+      </div>
+      <div className="theme-toggle-wrapper">
+        <button
+          className="theme-toggle"
+          onClick={toggle}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          <div className="theme-toggle-track">
+            <span className="theme-toggle-icon moon">🌙</span>
+            <span className="theme-toggle-icon sun">☀️</span>
+            <div className="theme-toggle-thumb" />
+          </div>
+        </button>
       </div>
     </nav>
   );

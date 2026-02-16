@@ -10,14 +10,14 @@ mx-xsd/
 ├── validator.md                 # Feature specification
 ├── app/                         # Next.js application root
 │   ├── app/
-│   │   ├── layout.tsx           # Root layout (metadata, nav header)
-│   │   ├── nav-header.tsx       # Shared navigation component (client)
+│   │   ├── layout.tsx           # Root layout (metadata, nav header, theme init script)
+│   │   ├── nav-header.tsx       # Shared navigation + theme toggle (client)
 │   │   ├── page.tsx             # Validator page — XML validation against XSD
 │   │   ├── viewer/
 │   │   │   └── page.tsx         # XSD Viewer — interactive tree + detail panel
 │   │   ├── editor/
 │   │   │   └── page.tsx         # XML Editor — side-by-side editor + problems panel
-│   │   ├── globals.css          # Full design system (dark theme, glassmorphism)
+│   │   ├── globals.css          # Full design system (dark/light themes, glassmorphism)
 │   │   ├── lib/
 │   │   │   ├── xsd-parser.ts    # XSD parsing engine (TypeScript, DOMParser, client-side)
 │   │   │   ├── xsd-files.ts     # Dropdown file list config (all 39 schemas)
@@ -79,7 +79,7 @@ npm run lint         # Run ESLint
 
 ## Architecture
 
-- **`nav-header.tsx`** — Shared navigation with pill-style links for all 3 pages.
+- **`nav-header.tsx`** — Shared navigation with pill-style links for all 3 pages. Includes `useTheme()` hook and theme toggle button. Persists theme preference to `localStorage`.
 - **`page.tsx` (Validator)** — Schema sidebar (grouped, filterable), XML textarea/upload, validation results with status banner, stats, and error list. Calls `POST /api/validate`.
 - **`viewer/page.tsx`** — Tree view (left 42%) + detail panel (right 58%). Client-side `XSDParser` for tree building. Dropdown selector, search, keyboard nav, breadcrumbs.
 - **`editor/page.tsx`** — Toolbar with schema select + action buttons. Left pane: textarea with line number gutter and error line markers. Right pane: clickable problems list. Error-to-line mapping via tag search.
@@ -87,11 +87,13 @@ npm run lint         # Run ESLint
 - **`xsd-files.ts`** — Static config for the file dropdown (grouped by message family).
 - **`schema-descriptions.ts`** — Lookup table mapping schema messageId to human-readable description.
 - **`api/validate/route.ts`** — Validation engine using `fast-xml-parser`. Checks: well-formedness, root element, namespace, structural (required elements, cardinality, choice groups, unknown elements), data types (pattern, length, enum, numeric, date, boolean), attributes.
-- **`globals.css`** — Dark theme with CSS custom properties. Indigo/cyan accent palette, glassmorphism effects.
+- **`globals.css`** — Dark and light themes via CSS custom properties and `[data-theme="light"]` selector. 80+ color tokens extracted into variables. Indigo/cyan accent palette, glassmorphism effects. Theme toggle button styles with animated sliding thumb.
+- **`layout.tsx`** — Inline `<script>` reads `localStorage('theme')` before React hydrates to prevent flash of wrong theme. Uses `suppressHydrationWarning` on `<html>`.
 
 ## Key Features
 
 - Three-page app with shared nav header
+- **Dark/light theme toggle** with localStorage persistence and flash-prevention
 - 39 pre-loaded ISO 20022 schemas (17 camt, 10 pacs, 12 pain)
 - Server-side XML validation with detailed error reporting
 - Interactive XSD tree viewer with keyboard navigation
@@ -99,6 +101,14 @@ npm run lint         # Run ESLint
 - Schema auto-detection from XML namespace
 - Sample XML message (pacs.008) for quick testing
 - File upload and drag-and-drop support
+
+## Theming
+
+- **Default**: Dark theme (no `data-theme` attribute on `<html>`).
+- **Light mode**: `data-theme="light"` on `<html>` switches all CSS variables to light values.
+- **Persistence**: Theme choice saved in `localStorage('theme')` and restored on page load via inline script before hydration.
+- **Toggle**: Pill-shaped button in nav header with 🌙/☀️ icons and animated sliding thumb.
+- All 80+ color tokens are defined as CSS custom properties in `:root` (dark) and `[data-theme="light"]` (light).
 
 ## Adding New XSD Files
 

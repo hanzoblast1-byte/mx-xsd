@@ -5,7 +5,10 @@
       "Bash(npm run build:*)",
       "Bash(start cmd /c \"npx next dev -p 3000\")",
       "Bash(start http://localhost:3000)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(npx -y @angular/cli@19 new:*)",
+      "Bash(xcopy:*)",
+      "Bash(git add:*)"
     ]
   }
 }
